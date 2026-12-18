@@ -1,0 +1,7 @@
+{
+  "apiKeySecretRef": {
+    "name": "mijn-host-api-key",
+    "key": "api-key"
+  },
+  "ttl": 60
+}

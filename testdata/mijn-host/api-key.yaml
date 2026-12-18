@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mijn-host-api-key
+type: Opaque
+stringData:
+  # Replace with a mijn.host Personal Access Token (mh_pat_...) or legacy API key
+  # when running the live DNS-01 conformance suite. Do not commit real credentials.
+  api-key: "REPLACE_WITH_YOUR_MIJN_HOST_TOKEN"

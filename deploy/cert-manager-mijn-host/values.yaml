@@ -1,0 +1,65 @@
+# The GroupName is used to identify your company or organization in the
+# Kubernetes API group exposed by this webhook. It must match the groupName
+# referenced in your cert-manager Issuer / ClusterIssuer.
+groupName: acme.mijn.host
+
+certManager:
+  namespace: cert-manager
+  serviceAccountName: cert-manager
+
+image:
+  repository: ghcr.io/escabe/cert-manager-mijn-host
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+replicaCount: 1
+
+# Optional list of Secret names that the webhook is allowed to read.
+# When empty, the webhook can read any Secret in namespaces where cert-manager
+# stores Issuer/ClusterIssuer credentials.
+secretNames: []
+
+service:
+  type: ClusterIP
+  port: 443
+
+securePort: 8443
+
+serviceAccount:
+  annotations: {}
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources: {}
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 10m
+  #   memory: 32Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

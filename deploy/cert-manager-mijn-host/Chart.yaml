@@ -1,0 +1,15 @@
+apiVersion: v2
+name: cert-manager-mijn-host
+description: A cert-manager ACME DNS-01 webhook solver for mijn.host
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/escabe/cert-manager-mijn-host
+sources:
+  - https://github.com/escabe/cert-manager-mijn-host
+keywords:
+  - cert-manager
+  - webhook
+  - acme
+  - dns01
+  - mijn.host

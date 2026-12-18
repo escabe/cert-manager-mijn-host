@@ -1,0 +1,61 @@
+---
+# Create a selfsigned Issuer, in order to create a root CA certificate for
+# signing webhook serving certificates.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ include "cert-manager-mijn-host.selfSignedIssuer" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "cert-manager-mijn-host.labels" . | nindent 4 }}
+spec:
+  selfSigned: {}
+
+---
+# Generate a CA Certificate used to sign certificates for the webhook.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "cert-manager-mijn-host.rootCACertificate" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "cert-manager-mijn-host.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "cert-manager-mijn-host.rootCACertificate" . }}
+  duration: 43800h # 5y
+  issuerRef:
+    name: {{ include "cert-manager-mijn-host.selfSignedIssuer" . }}
+  commonName: "ca.cert-manager-mijn-host.cert-manager"
+  isCA: true
+
+---
+# Create an Issuer that uses the above generated CA certificate to issue certs.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ include "cert-manager-mijn-host.rootCAIssuer" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "cert-manager-mijn-host.labels" . | nindent 4 }}
+spec:
+  ca:
+    secretName: {{ include "cert-manager-mijn-host.rootCACertificate" . }}
+
+---
+# Generate the serving certificate used by the webhook server.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "cert-manager-mijn-host.servingCertificate" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "cert-manager-mijn-host.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "cert-manager-mijn-host.servingCertificate" . }}
+  duration: 8760h # 1y
+  issuerRef:
+    name: {{ include "cert-manager-mijn-host.rootCAIssuer" . }}
+  dnsNames:
+    - {{ include "cert-manager-mijn-host.fullname" . }}
+    - {{ include "cert-manager-mijn-host.fullname" . }}.{{ .Release.Namespace }}
+    - {{ include "cert-manager-mijn-host.fullname" . }}.{{ .Release.Namespace }}.svc
